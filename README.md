@@ -170,6 +170,7 @@ A configuração adota os atalhos nativos do Neovim 0.11+ / 0.12 combinados com 
 | `<leader>lf` | Normal | TexLab: Listar ambientes ativos |
 | `<leader>ld` | Normal | TexLab: Grafo de dependências |
 | `<leader>lk` | Normal | TexLab: Cancelar compilação em andamento |
+| `gx` | Normal / Visual | Abrir imagem, arquivo LaTeX ou URL no padrão do sistema (suporta `\graphicspath`, `% !TEX root` e extensões implícitas) |
 
 ---
 

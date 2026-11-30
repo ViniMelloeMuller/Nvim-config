@@ -25,3 +25,12 @@ map("<leader>le", "<cmd>LspTexlabChangeEnvironment<CR>", "TexLab: Mudar ambiente
 map("<leader>lf", "<cmd>LspTexlabFindEnvironments<CR>", "TexLab: Listar ambientes ativos")
 map("<leader>ld", "<cmd>LspTexlabDependencyGraph<CR>", "TexLab: Grafo de dependências")
 map("<leader>lk", "<cmd>LspTexlabCancelBuild<CR>", "TexLab: Cancelar compilação")
+
+-- Open images, local LaTeX paths, or URLs using the OS default application
+vim.keymap.set("n", "gx", function()
+	require("vinimello.actions").open_tex_target("n")
+end, { buffer = true, desc = "Abrir imagem/arquivo/URL no padrão do sistema", silent = true })
+
+vim.keymap.set("x", "gx", function()
+	require("vinimello.actions").open_tex_target("x")
+end, { buffer = true, desc = "Abrir caminho/URL selecionado no padrão do sistema", silent = true })
