@@ -68,6 +68,25 @@ Invoke-WebRequest -Uri "https://ftp.nluug.nl/pub/vim/runtime/spell/pt.utf-8.spl"
 
 ---
 
+### 4. Formatadores (`conform.nvim`)
+
+A formatação automática ao salvar (`format-on-save`) e o operador `gq` (`formatexpr`) estão configurados em [`lua/vinimello/plugins/conform.lua`](lua/vinimello/plugins/conform.lua) para **Python**, **LaTeX / BibTeX**, **C / C++**, **Go**, **Markdown** (incluindo blocos de código embutidos via `injected`), **JSON / JSONC**, **YAML**, **TOML** e **Shell** (`sh`/`bash`). Use `:ConformInfo` para diagnosticar os formatadores ativos no buffer.
+
+#### macOS (Homebrew)
+```bash
+brew install ruff tex-fmt clang-format prettier deno taplo shfmt
+```
+*(Notas: `gofmt` acompanha o `go`; arquivos `.bib` usam o `texlab` via fallback LSP; `deno` atua como fallback para Markdown, JSON/JSONC e YAML caso `prettier` não esteja instalado).*
+
+#### Windows (Scoop & complementares)
+```powershell
+scoop bucket add extras
+scoop install ruff shfmt deno llvm tex-fmt
+```
+*(Notas: `llvm` já inclui `clang-format` e `go` inclui `gofmt`; para `prettier`, instale via `npm install -g prettier`; para `taplo`, utilize `cargo install taplo-cli --locked` ou release oficial, pois não integra os buckets padrão `main`/`extras` do Scoop).*
+
+---
+
 ## Atalhos Principais (Cheatsheet)
 
 > **Nota:** A `<leader>` key é o **espaço** (`<Space>`).
